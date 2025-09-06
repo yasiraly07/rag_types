@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Types of Retrieval-Augmented Generation (RAG) Techniques You Should Know</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+        .prose {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .article-image {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .tag {
+            transition: all 0.2s ease;
+        }
+        .tag:hover {
+            background-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="#" class="text-xl font-bold text-gray-900">Yasir Abbas</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.linkedin.com/in/yasir-abbas-82a1a3352/" class="bg-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-800">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4" data-aos="fade-up">
+                    6 Types of Retrieval-Augmented Generation (RAG) Techniques You Should Know
+                </h1>
+                <div class="flex items-center justify-center space-x-4 mb-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center">
+                        <img src="LinkedIn Profile.png" alt="Author" class="w-10 h-10 rounded-full">
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Yasir Abbas</p>
+                            <p class="text-xs text-gray-500">6 min read · Sep 6, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center space-x-4" data-aos="fade-up" data-aos-delay="150">
+                    <button class="flex items-center text-gray-500 hover:text-gray-900">
+                        <i data-feather="heart" class="w-4 h-4 mr-1"></i>
+                        <span>132</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-gray-900">
+                        <i data-feather="message-square" class="w-4 h-4 mr-1"></i>
+                        <span>2</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-gray-900">
+                        <i data-feather="bookmark" class="w-4 h-4 mr-1"></i>
+                        <span>Save</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-gray-900">
+                        <i data-feather="share-2" class="w-4 h-4 mr-1"></i>
+                        <span>Share</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Content -->
+    <main class="py-8">
+        <div class="prose px-4 sm:px-6 lg:px-8 mx-auto">
+            <figure class="mb-8" data-aos="fade-up">
+                <img src="main_head.webp" alt="RAG Techniques" class="w-full h-auto article-image">
+                <figcaption class="text-center text-sm text-gray-500 mt-2">Retrieval-Augmented Generation techniques overview</figcaption>
+            </figure>
+
+            <p class="text-lg text-gray-700 mb-6" data-aos="fade-up">
+                In recent years, Retrieval-Augmented Generation (RAG) has transformed how AI models work, integrating the strengths of generative AI with the precision of retrieving real-world documents. By pulling in relevant data from external sources, RAG allows AI to produce more accurate and contextually appropriate responses.
+            </p>
+
+            <p class="text-lg text-gray-700 mb-8" data-aos="fade-up">
+                As this technology continues to develop, several variations of RAG have emerged, each tackling different challenges and enhancing the overall performance of AI. In this article, I'll dive into <strong>six key RAG techniques</strong> you should be familiar with, highlighting how each one uniquely boosts the quality of AI-generated content.
+            </p>
+
+            <!-- Simple RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Simple RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    In Simple RAG, the LLM receives a user query, performs either a similarity search in a vector store or a relationship search in a knowledge graph, and then generates a response based on the retrieved information.
+                </p>
+                <figure class="my-6">
+                    <img src="simple_rag.webp" alt="Simple RAG" class="w-full h-auto article-image">
+                </figure>
+                <p class="text-gray-700 mb-2">Here's how it works:</p>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>User Query:</strong> A query or input is provided by the user, which is fed into the retrieval part of the system.</li>
+                    <li><strong>Search, Retrieve:</strong> The model searches a vector store or knowledge graph for relevant documents or text. The retriever ranks the documents based on relevance and selects the top-k (e.g., top 5) most pertinent passages.</li>
+                    <li><strong>Response:</strong> The selected documents are passed to the LLM, which uses them as context to generate a well-formed, relevant response to the user's query.</li>
+                </ul>
+            </section>
+
+            <!-- Corrective RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Corrective RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    In Corrective RAG, the system not only retrieves and generates responses but also validates and corrects them.
+                </p>
+                <figure class="my-6">
+                    <img src="corrective_rag.webp" alt="Corrective RAG" class="w-full h-auto article-image">
+                </figure>
+                <p class="text-gray-700 mb-2">Here's how the process works:</p>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>Search and Retrieve:</strong> Similar to Simple RAG, the system retrieves relevant documents based on query.</li>
+                    <li><strong>Grading:</strong> The retrieved context is compared against a trusted dataset such as a test-set or a prompt with predefined rule. The approach in this step is different based on project goal.</li>
+                    <li><strong>Correction:</strong> If any inaccuracies or inconsistencies are identified during Grading, the model will use a web search using key words extracting from the query to either generating a new response or to refine the previous response.</li>
+                </ul>
+            </section>
+
+            <!-- Self RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Self RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    Self RAG improves the quality of RAG results by self-reflection or self-critique.
+                </p>
+                <figure class="my-6">
+                    <img src="self_rag.webp" alt="Self RAG" class="w-full h-auto article-image">
+                </figure>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>Search and Retrieve:</strong> The model starts by retrieving relevant information and generating responses based on the input query.</li>
+                    <li><strong>Grading:</strong> To grade or reflect on documents, LLM will critique each answer to know if it is relevant to the query or not. If the document is not relevant then it will use an external source, if it is relevant, it will check the hallucination and accuracy.</li>
+                    <li><strong>Hallucination:</strong> Hallucination node check if the answer supported by document. Sometimes, AI models "hallucinate," meaning they generate answers that sound correct but aren't actually supported by any real data or documents. The hallucination node prevents this by making sure the model's response is backed by the documents it found, ensuring the answer is accurate and reliable.</li>
+                    <li><strong>Answer Question:</strong> The answer question node check if generated answer, answer the question. It looks at the generated response and checks if it is relevant and complete in answering the original question. If it doesn't, the model can improve or adjust the answer to ensure it's accurate.</li>
+                    <li><strong>Output:</strong> With each iteration, the model produces more accurate and contextually relevant responses. The number of iteration depends on the project scale and available processing power.</li>
+                </ul>
+            </section>
+
+            <!-- Speculative RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Speculative RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    <em>Speculative RAG</em> is an approach where <strong>multiple responses are generated for a given query</strong>, leveraging a retrieval model to supply relevant information. These responses are then evaluated through a <strong><em>Grading</em></strong> system to choose the most accurate and contextually appropriate one. This method helps handle ambiguity or situations where a query may have multiple interpretations.
+                </p>
+                <figure class="my-6">
+                    <img src="speculative_rag.webp" alt="Speculative RAG" class="w-full h-auto article-image">
+                </figure>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>Search and Retrieve:</strong> As in Simple RAG, the system retrieves several documents relevant to the query.</li>
+                    <li><strong>Speculation:</strong> LLM creates multiple speculative responses from the retrieved documents, exploring various possible outputs instead of just one.</li>
+                    <li><strong>Grading:</strong> A grading mechanism evaluates and scores each response based on criteria such as relevance, coherence, completeness, and factual accuracy. This can involve comparing responses with more retrieved documents or using scoring models. Similar to corrective RAG, this step depends on objective and domain of the project.</li>
+                    <li><strong>Selection and Response:</strong> The model ranks the responses and chooses the <strong>highest-scoring</strong> one as the final output.</li>
+                </ul>
+            </section>
+
+            <!-- Fusion RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Fusion RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    Fusion RAG combines information from multiple retrieved sources to create a well-rounded response.
+                </p>
+                <figure class="my-6">
+                    <img src="fusion_rag.webp" alt="Fusion RAG" class="w-full h-auto article-image">
+                </figure>
+                <p class="text-gray-700 mb-2">Here's how it works:</p>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>Search and Retrieve Diverse Documents:</strong> The system retrieves multiple relevant documents, ensuring they <strong>represent various perspectives or address different aspects of the query.</strong> Each document can be considered one answer to the query.</li>
+                    <li><strong>Information Integration:</strong> LLM not only combines documents that are consistent across multiple sources but also takes into account various viewpoints or angles from the different documents and <strong>aims to present a response that fairly represents these differing perspectives</strong>. Then the model generates a coherent, unified response by combining relevant information from all the retrieved documents, presenting a <strong>balanced view based on the evidence.</strong></li>
+                    <li><strong>Conflict Resolution:</strong> When there are conflicts, the model resolves them using additional context or predefined rules to ensure consistency in the final answer.</li>
+                </ul>
+            </section>
+
+            <!-- Agentic RAG Section -->
+            <section class="mb-16" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Agentic RAG</h2>
+                <p class="text-gray-700 mb-4">
+                    Agentic RAG involves an AI system operating autonomously with a specific goal, using a retrieval process to make decisions and guide its actions.
+                </p>
+                <figure class="my-6">
+                    <img src="agentic_rag.webp" alt="Agentic RAG" class="w-full h-auto article-image">
+                </figure>
+                <p class="text-gray-700 mb-2">Here's how it works:</p>
+                <ul class="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+                    <li><strong>Query Input:</strong> The process starts with a clear objective or query from the user, such as explaining a concept, offering tailored advice, or solving a complex problem. This query serves as the basis for the model's actions.</li>
+                    <li><strong>Search and Retrieve:</strong> The model accesses a knowledge base or database, which goes through a preprocessing phase to structure the information efficiently for later use. The preprocessed data is stored in a <strong>Vector Store</strong> or <strong>Knowledge Graph</strong> for easy retrieval.</li>
+                    <li><strong>Question Answering Check:</strong> After generating the initial response, the model checks if the question has been sufficiently answered. This is a key decision point in the process. If <strong>Yes</strong>, the process continues with the final response being provided to the user. If <strong>No</strong>, the process moves forward to the next phase.</li>
+                    <li><strong>Agent Intervention and Actions:</strong> If the initial response doesn't answer the query adequately, the model takes action through an <strong>Agent</strong>. The Agent may perform additional tasks, such as using external <strong>Tools</strong> or invoking further <strong>Actions</strong> to gather more relevant information. LLM determines autonomously which information to retrieve and which actions to take to achieve the goal. This can be done by defining a Chain of Thought prompt for the LLM in that step.</li>
+                    <li><strong>Iterative Process and Dynamic Adjustment:</strong> The process is dynamic and iterative. The agent continuously assesses the model's progress and adjusts actions in real-time, refining its strategy for better results. This step involves evaluating the intermediate results and taking corrective measures, such as re-querying or altering the retrieval approach.</li>
+                    <li><strong>Completion of the Goal:</strong> Once the model confirms that it has met the objective or solved the problem, it produces a final output or response, which is delivered to the user. If further adjustments are needed, the process may loop again until the query is fully resolved.</li>
+                </ul>
+            </section>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-2 mb-12">
+                <a href="#" class="tag px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Machine Learning</a>
+                <a href="#" class="tag px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Artificial Intelligence</a>
+                <a href="#" class="tag px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Python</a>
+                <a href="#" class="tag px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Data Science</a>
+                <a href="#" class="tag px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Technology</a>
+            </div>
+
+            <!-- Author Bio -->
+            <div class="border-t border-b border-gray-200 py-8 mb-8">
+                <div class="flex items-center">
+                    <img src="LinkedIn Profile.png" alt="Author" class="w-16 h-16 rounded-full">
+                    <div class="ml-4">
+                        <h3 class="text-lg font-bold text-gray-900">Yasir Abbas</h3>
+                        <p class="text-sm text-gray-600">491 followers · 16 following</p>
+                        <p class="text-gray-700 mt-2">I’m an aspiring Generative AI Engineer with hands-on experience in building intelligent applications using Python, TensorFlow, PyTorch, Scikit-learn, and Hugging Face Transformers.</p>
+                        <button class="mt-3 bg-gray-900 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800"><a href="https://www.linkedin.com/in/yasir-abbas-82a1a3352/">Follow</a></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+            <p>© 2024 AI Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
